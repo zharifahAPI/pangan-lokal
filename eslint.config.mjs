@@ -17,7 +17,7 @@ export default [
     // file yang MEMAKAI variabel dari config.js dan saw.js
     files: ["app.js", "admin.js"],
     languageOptions: {
-      globals: { SUPABASE_URL: "readonly", SUPABASE_ANON_KEY: "readonly", hitungSAW: "readonly" },
+      globals: { SUPABASE_URL: "readonly", SUPABASE_ANON_KEY: "readonly" },
     },
   },
   {
