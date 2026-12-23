@@ -1,63 +1,31 @@
 <!doctype html>
-<html lang="id">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Login Admin - PanganLokal</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
-      rel="stylesheet" />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="center">
-      <div class="card login">
-        <strong style="font-size: 18px">PanganLokal</strong>
-        <h1 style="margin: 0; font-size: 26px">Login Admin</h1>
-        <p class="note" style="font-size: 15px; margin: 0">
-          Hanya akun GitHub yang terdaftar sebagai Admin yang dapat menginput
-          data harga.
-        </p>
-        <button
-          class="btn outline"
-          id="btn-google"
-          style="justify-content: center; min-height: 48px">
-          Masuk dengan GitHub (OAuth2)
-        </button>
-        <p class="note" id="pesan" role="status" style="margin: 0"></p>
-        <div
-          class="note"
-          style="background: #eef3ee; border-radius: 6px; padding: 12px">
-          Setelah login, sistem memeriksa peran (RBAC). Admin masuk ke
-          dashboard; akun lain dikembalikan ke halaman publik.
-        </div>
-        <a
-          href="index.html"
-          style="color: var(--green); font-weight: 600; font-size: 14px"
-          >← Kembali ke dashboard publik</a
-        >
-      </div>
-    </div>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-    <script src="config.js"></script>
-    <script>
-      const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-      const PROVIDER = "github"; // ganti ke "google" kalau nanti memakai Google (ubah juga tulisan tombolnya)
-      const pesan = document.getElementById("pesan");
-      // Sudah login? langsung ke dashboard admin (halaman itu yang memeriksa perannya)
-      sb.auth.getSession().then(({ data }) => {
-        if (data.session) location.replace("admin.html");
-      });
-      document
-        .getElementById("btn-google")
-        .addEventListener("click", async () => {
-          pesan.textContent = "Mengarahkan ke Google...";
-          const { error } = await sb.auth.signInWithOAuth({
-            provider: PROVIDER,
-            options: { redirectTo: new URL("admin.html", location.href).href },
-          });
-          if (error) pesan.textContent = "Gagal login: " + error.message;
-        });
-    </script>
-  </body>
-</html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login Admin - PanganLokal</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="center"><div class="card login">
+ <strong style="font-size:18px">PanganLokal</strong>
+ <h1 style="margin:0;font-size:26px">Login Admin</h1>
+ <p class="note" style="font-size:15px;margin:0">Hanya akun GitHub yang terdaftar sebagai Admin yang dapat menginput data harga.</p>
+ <button class="btn outline" id="btn-google" style="justify-content:center;min-height:48px">Masuk dengan GitHub (OAuth2)</button>
+ <p class="note" id="pesan" role="status" style="margin:0"></p>
+ <div class="note" style="background:#EEF3EE;border-radius:6px;padding:12px">Setelah login, sistem memeriksa peran (RBAC). Admin masuk ke dashboard; akun lain dikembalikan ke halaman publik.</div>
+ <a href="index.html" style="color:var(--green);font-weight:600;font-size:14px">← Kembali ke dashboard publik</a>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const PROVIDER = "github"; // ganti ke "google" kalau nanti memakai Google (ubah juga tulisan tombolnya)
+const pesan = document.getElementById("pesan");
+// Sudah login? langsung ke dashboard admin (halaman itu yang memeriksa perannya)
+sb.auth.getSession().then(({ data }) => { if (data.session) location.replace("admin.html"); });
+document.getElementById("btn-google").addEventListener("click", async () => {
+  pesan.textContent = "Mengarahkan ke " + (PROVIDER === "github" ? "GitHub" : "Google") + "...";
+  const { error } = await sb.auth.signInWithOAuth({
+    provider: PROVIDER,
+    options: { redirectTo: new URL("admin.html", location.href).href },
+  });
+  if (error) pesan.textContent = "Gagal login: " + error.message;
+});
+</script></body></html>
