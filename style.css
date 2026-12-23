@@ -1,0 +1,248 @@
+:root {
+  --navy: #123a6b;
+  --navy-d: #0c2748;
+  --green: #1f6b4a;
+  --ink: #14201a;
+  --muted: #55615a;
+  --line: #d5dce6;
+  --bg: #f3f5f8;
+  --card: #fff;
+  --down: #1f6b4a;
+  --up: #b3261e;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+a {
+  color: inherit;
+}
+.topbar {
+  background: var(--navy);
+  color: #fff;
+}
+.topbar .wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 12px 24px;
+}
+.brand {
+  font-weight: 700;
+  font-size: 18px;
+  margin-right: auto;
+}
+.btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--green);
+  color: #fff;
+  font:
+    600 14px Inter,
+    sans-serif;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.btn.outline {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid #b9c3bb;
+}
+.btn.danger {
+  background: #fff;
+  color: var(--up);
+  border: 1px solid var(--up);
+}
+.tabs {
+  background: var(--navy-d);
+}
+.tabs .wrap {
+  display: flex;
+  gap: 4px;
+  padding: 0 24px;
+  overflow-x: auto;
+}
+.tabs a {
+  padding: 14px 16px;
+  color: #c9d6e8;
+  text-decoration: none;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.tabs a.active {
+  color: #fff;
+  border-bottom: 3px solid #6fd3a0;
+}
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+main.wrap {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 20px;
+}
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+label {
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+select,
+input {
+  min-height: 44px;
+  border: 1px solid #b9c3bb;
+  border-radius: 6px;
+  padding: 0 10px;
+  font:
+    14px Inter,
+    sans-serif;
+}
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+.reko {
+  background: var(--green);
+  color: #fff;
+}
+.reko small {
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+.reko .big {
+  font-size: 38px;
+  font-weight: 700;
+  margin: 8px 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 520px;
+}
+th {
+  text-align: left;
+  color: var(--muted);
+  font-weight: 600;
+  padding: 10px 8px;
+  border-bottom: 2px solid var(--line);
+}
+td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+}
+.best {
+  font-weight: 700;
+  color: var(--down);
+}
+.scroll {
+  overflow-x: auto;
+}
+.bar {
+  height: 8px;
+  background: #e3e8ef;
+  border-radius: 4px;
+  margin: 6px 0 12px;
+}
+.bar i {
+  display: block;
+  height: 8px;
+  background: var(--green);
+  border-radius: 4px;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.badge {
+  background: #dcefe3;
+  color: #14502f;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 99px;
+}
+.note {
+  font-size: 13px;
+  color: var(--muted);
+}
+.center {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.login {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.layout {
+  display: flex;
+  flex-wrap: wrap;
+  min-height: 100vh;
+}
+.side {
+  width: 220px;
+  background: #14201a;
+  color: #d5ddd6;
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.side a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+}
+.side a.active {
+  background: var(--green);
+  color: #fff;
+}
+.content {
+  flex: 1;
+  min-width: 300px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}

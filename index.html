@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PanganLokal - Dashboard Publik</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap">
+        <span class="brand">PanganLokal</span
+        ><span class="note" style="color: #c9d6e8"
+          >Mode publik · hanya baca</span
+        >
+      </div>
+    </header>
+    <nav class="tabs">
+      <div class="wrap">
+        <a class="active" href="index.html">Beranda</a
+        ><a href="#tabel">Tabel Harga</a><a href="#grafik">Grafik Tren</a
+        ><a href="#ranking">Rekomendasi Provinsi</a>
+      </div>
+    </nav>
+    <main class="wrap">
+      <section class="card">
+        <div class="filters">
+          <label>Tanggal<input type="date" id="f-tanggal" /></label>
+          <label>Komoditas<select id="f-komoditas"></select></label>
+          <label
+            >Provinsi (untuk grafik)<select id="f-provinsi"></select
+          ></label>
+          <button class="btn" id="btn-tampil">Tampilkan</button>
+        </div>
+        <p class="note" id="status" role="status" style="margin: 10px 0 0">
+          Memuat data...
+        </p>
+      </section>
+      <section class="grid2">
+        <div class="card reko">
+          <small>Rekomendasi Provinsi</small>
+          <div class="big" id="rekom-nama">-</div>
+          <div id="rekom-skor"></div>
+          <div class="note" style="color: #dcefe3">
+            Semua komoditas, bobot sama
+          </div>
+        </div>
+        <div class="card" id="ranking-card">
+          <strong>5 Rekomendasi teratas</strong>
+          <div id="ranking" style="margin-top: 12px"></div>
+        </div>
+      </section>
+      <section class="card" id="tabel">
+        <strong id="judul-tabel">Harga per provinsi</strong>
+        <div class="scroll" style="margin-top: 12px">
+          <table>
+            <thead>
+              <tr>
+                <th>Provinsi</th>
+                <th>Harga</th>
+                <th>Perubahan vs hari sebelumnya</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div style="margin-top: 12px">
+          <button class="btn outline" id="btn-lagi" hidden>
+            Lihat Selengkapnya
+          </button>
+        </div>
+        <p class="note">
+          Diutamakan berdasarkan harga terendah. Hijau ↓ turun, merah ↑ naik.
+        </p>
+      </section>
+      <section class="card" id="grafik">
+        <strong id="judul-grafik">Tren 30 hari</strong>
+        <svg
+          id="chart"
+          viewBox="0 0 560 170"
+          style="width: 100%"
+          role="img"
+          aria-label="Grafik tren harga 30 hari"></svg>
+      </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

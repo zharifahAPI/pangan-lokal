@@ -1,0 +1,8 @@
+node_modules/
+.vercel/
+.env
+.env.*
+__pycache__/
+import_supabase.py
+harga_long.csv
+*.csv
